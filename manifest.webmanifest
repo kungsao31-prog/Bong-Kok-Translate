@@ -1,0 +1,10 @@
+{
+  "name": "បង កក់បកប្រែ",
+  "short_name": "បង កក់បកប្រែ",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#08111f",
+  "theme_color": "#08111f",
+  "lang": "km",
+  "description": "កម្មវិធីកែវីដេអូ និងបន្ថែមអក្សរខ្មែរ"
+}
