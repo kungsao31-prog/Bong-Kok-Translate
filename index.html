@@ -7,7 +7,16 @@
 <section class="card"><h2>៣. ឡូហ្គោ និងផ្ទាំងផ្សាយ</h2><label>រូបឡូហ្គោ</label><input id="logo" type="file" accept="image/*"><div class="row"><div><label>ទំហំឡូហ្គោ</label><input id="logoSize" type="range" min="5" max="35" value="15"></div><div><label>ទីតាំងឡូហ្គោ</label><select id="logoPos"><option value="tr">លើស្តាំ</option><option value="tl">លើឆ្វេង</option><option value="br">ក្រោមស្តាំ</option><option value="bl">ក្រោមឆ្វេង</option></select></div></div><label>រូបភាពផ្សាយពាណិជ្ជកម្ម</label><input id="adImage" type="file" accept="image/*"><label>អត្ថបទផ្សាយពាណិជ្ជកម្ម</label><input id="adText" placeholder="សរសេរអត្ថបទផ្សាយ..."><div class="row"><div><label>ពណ៌អក្សរ</label><input id="adColor" type="color" value="#ffffff"></div><div><label>ទីតាំងផ្ទាំងផ្សាយ</label><select id="adPos"><option value="bottom">ខាងក្រោម</option><option value="top">ខាងលើ</option></select></div></div></section>
 <section class="card"><h2>៤. អក្សរខ្មែររត់ពីក្រោមឡើងលើ</h2><textarea id="ticker" rows="3" placeholder="បញ្ចូលអត្ថបទខ្មែរដែលចង់បង្ហាញ..."></textarea><div class="row"><div><label>រយៈពេលរត់ (វិនាទី)</label><input id="tickerDuration" type="number" min="3" max="60" value="12"></div><div><label>ពណ៌អក្សរ</label><input id="tickerColor" type="color" value="#ffe66d"></div></div><label class="toggle"><input id="tickerOn" type="checkbox"> បង្ហាញអក្សររៀងរាល់ ៥ នាទី</label><p class="hint">អក្សរនឹងរត់ពីបាតឡើងលើ នៅចន្លោះ 00:00–00:12, 05:00–05:12, 10:00–10:12 និងបន្តបន្ទាប់។</p></section>
 <section class="card"><h2>៥. AI បង្កើតអក្សរខ្មែរ</h2><p class="hint">Browser ខ្លះអាចស្គាល់សំឡេងបាន។ មុខងារនេះអាស្រ័យលើការគាំទ្រភាសារបស់ទូរស័ព្ទ និង Browser។ សូមសាកល្បងមុន។</p><div class="row"><button id="listen" class="secondary">🎙️ សាកស្តាប់សំឡេង</button><button id="stopListen" class="secondary">បញ្ឈប់</button></div><textarea id="transcript" rows="3" placeholder="អត្ថបទដែលស្គាល់បាន នឹងបង្ហាញនៅទីនេះ..."></textarea><p id="speechStatus" class="status"></p></section>
-<section class="card"><h2>៦. បង្កើតវីដេអូ</h2><button id="export" disabled>⬇️ Export វីដេអូ</button><p id="exportStatus" class="status"></p><p class="hint">កំណែ MVP នាំចេញជា WebM ប្រសិនបើ Browser គាំទ្រ MediaRecorder។ MP4 និង AI សម្គាល់សំឡេងដោយ cloud ត្រូវការការអភិវឌ្ឍបន្ថែម។ សូមកុំបិទអេក្រង់ពេល Export។</p><canvas id="stage" width="720" height="1280"></canvas></section>
+
+<section class="card"><h2>៦. បកប្រែវីដេអូជាខ្មែរ និងបង្កើត MP4</h2>
+<label>Backend Render</label><input id="backendUrl" value="https://translat-khmer-new-pro-api-39v7.onrender.com" inputmode="url">
+<div class="row"><div><label>ភាសាដើម</label><select id="sourceLanguage"><option value="auto">ស្វ័យប្រវត្តិ</option><option value="zh">ចិន</option><option value="th">ថៃ</option><option value="en">អង់គ្លេស</option><option value="vi">វៀតណាម</option><option value="ko">កូរ៉េ</option><option value="ja">ជប៉ុន</option></select></div><div><label>កាត់ជាកង់ (វិនាទី)</label><select id="chunkSeconds"><option value="30">៣០ វិនាទី</option><option value="60">១ នាទី</option><option value="120" selected>២ នាទី</option><option value="300">៥ នាទី</option><option value="600">១០ នាទី</option></select></div></div>
+<div class="row"><button id="translateAll">បកប្រែទាំងអស់ និងទាញយក MP4</button><button id="checkBackend" class="secondary">ពិនិត្យ Server</button></div>
+<div class="status" id="backendStatus">Gemini API Key ត្រូវរក្សាទុកនៅ Render Environment ប៉ុណ្ណោះ។</div>
+<div style="height:10px;background:#263950;border-radius:10px;overflow:hidden;margin-top:12px"><div id="aiProgress" style="height:100%;width:0;background:var(--cyan)"></div></div>
+<p class="status" id="aiProgressText">រង់ចាំចាប់ផ្តើម</p><div id="aiChunkList" class="hint"></div>
+<p class="hint">ប្រព័ន្ធនឹងកាត់វីដេអូ បកប្រែសំឡេងជាខ្មែរ ចាប់អក្សរចិនលើរូបភាព ព្រិលប្រអប់ និងដាក់អក្សរខ្មែរជំនួស បង្កើតសំឡេងខ្មែរ រួចបញ្ចូលជា MP4។</p>
+</section>\n<section class="card"><h2>៧. Export Preview (WebM)</h2><button id="export" disabled>⬇️ Export វីដេអូ</button><p id="exportStatus" class="status"></p><p class="hint">កំណែ MVP នាំចេញជា WebM ប្រសិនបើ Browser គាំទ្រ MediaRecorder។ MP4 និង AI សម្គាល់សំឡេងដោយ cloud ត្រូវការការអភិវឌ្ឍបន្ថែម។ សូមកុំបិទអេក្រង់ពេល Export។</p><canvas id="stage" width="720" height="1280"></canvas></section>
 <footer class="hint">Bong Kok Translate • កំណែសាកល្បងដំបូង • រក្សាវីដេអូក្នុងឧបករណ៍របស់អ្នក</footer></main><script>
 const $=id=>document.getElementById(id);let files=[],index=0,logoImg=null,adImg=null,raf=0,recognition=null;
 const video=$('preview'),canvas=$('stage'),ctx=canvas.getContext('2d');
@@ -28,5 +37,49 @@ function loop(){drawFrame();raf=requestAnimationFrame(loop);}video.addEventListe
 $('export').onclick=async()=>{if(!video.src)return;const status=$('exportStatus');if(!canvas.captureStream||!window.MediaRecorder){status.textContent='Browser នេះមិនគាំទ្រ Export វីដេអូទេ។';return;}const stream=canvas.captureStream(30);try{const recorder=new MediaRecorder(stream,{mimeType:MediaRecorder.isTypeSupported('video/webm;codecs=vp9')?'video/webm;codecs=vp9':'video/webm'});const chunks=[];recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};recorder.onstop=()=>{const blob=new Blob(chunks,{type:recorder.mimeType});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Bong-Kok-Translate-'+(index+1)+'.webm';a.click();status.textContent='បានបង្កើត WebM រួចហើយ។';stream.getTracks().forEach(t=>t.stop());video.pause();};status.textContent='កំពុង Export... សូមកុំបិទអេក្រង់។';video.currentTime=0;await video.play();recorder.start(1000);video.onended=()=>{if(recorder.state!=='inactive')recorder.stop();};}catch(err){status.textContent='Export មានបញ្ហា៖ '+err.message;stream.getTracks().forEach(t=>t.stop());}};
 const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;if(Speech){recognition=new Speech();recognition.lang='zh-CN';recognition.continuous=true;recognition.interimResults=true;recognition.onresult=e=>{let out='';for(let i=e.resultIndex;i<e.results.length;i++)out+=e.results[i][0].transcript; $('transcript').value=out;};recognition.onerror=e=>$('speechStatus').textContent='Speech error: '+e.error;recognition.onstart=()=>$('speechStatus').textContent='កំពុងស្តាប់សំឡេង (ភាសាចិន)...';recognition.onend=()=>$('speechStatus').textContent='បានបញ្ឈប់ការស្តាប់។';}
 $('listen').onclick=()=>{if(recognition)recognition.start();else $('speechStatus').textContent='Browser នេះមិនគាំទ្រការស្គាល់សំឡេងទេ។';};$('stopListen').onclick=()=>recognition&&recognition.stop();
-if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+
+const AI_BACKEND_DEFAULT='https://translat-khmer-new-pro-api-39v7.onrender.com';
+const ai=$=>document.getElementById($);
+function aiProgress(p,msg){ai('aiProgress').style.width=Math.max(0,Math.min(100,p))+'%';ai('aiProgressText').textContent=msg;}
+async function aiJson(path,form){const r=await fetch(ai('backendUrl').value.trim().replace(/\\/+$/,'')+path,{method:'POST',body:form});const d=await r.json().catch(()=>({}));if(!r.ok||!d.ok)throw new Error(d.error||('HTTP '+r.status));return d;}
+async function checkAiBackend(){const url=ai('backendUrl').value.trim().replace(/\\/+$/,'');try{const r=await fetch(url+'/api/health');const d=await r.json();if(!r.ok||!d.ok)throw new Error(d.error||'Server មិនទាន់រួចរាល់');ai('backendStatus').textContent='ភ្ជាប់បាន • '+d.app+' • Gemini '+(d.geminiConfigured?'បានកំណត់':'មិនទាន់កំណត់ API Key');return d;}catch(e){ai('backendStatus').textContent='ភ្ជាប់ Server មិនបាន៖ '+e.message;throw e;}}
+ai('checkBackend').onclick=()=>checkAiBackend().catch(()=>{});
+async function aiTranslateOne(file,queueIndex,totalFiles){
+ const backend=ai('backendUrl').value.trim().replace(/\\/+$/,'');
+ const splitForm=new FormData();splitForm.append('video',file,file.name);splitForm.append('chunkSeconds',ai('chunkSeconds').value);
+ const split=await aiJson('/api/video/split',splitForm);if(!split.chunks?.length)throw new Error('មិនអាចកាត់វីដេអូបានទេ');
+ const outputs=[],texts=[],visuals=[];
+ const list=ai('aiChunkList');list.innerHTML='';
+ for(let i=0;i<split.chunks.length;i++){
+  const overall=(queueIndex+(i/split.chunks.length))/totalFiles*100;
+  aiProgress(overall,'វីដេអូ '+(queueIndex+1)+'/'+totalFiles+' • កង់ '+(i+1)+'/'+split.chunks.length+' កំពុងបកប្រែ');
+  const row=document.createElement('div');row.textContent='⏳ កង់ '+(i+1)+'/'+split.chunks.length+' • '+Math.round(split.chunks[i].duration)+' វិនាទី';list.appendChild(row);
+  const cr=await fetch(backend+'/api/video/split/'+encodeURIComponent(split.splitId)+'/'+i);if(!cr.ok)throw new Error('ទាញយកកង់ '+(i+1)+' មិនបាន');const chunk=await cr.blob();if(!chunk.size)throw new Error('កង់វីដេអូទទេ');
+  const tf=new FormData();tf.append('video',chunk,'part-'+i+'.mp4');tf.append('sourceLanguage',ai('sourceLanguage').value);
+  const translated=await aiJson('/api/video/translate',tf);
+  const segments=Array.isArray(translated.segments)?translated.segments:[];
+  if(!segments.length)throw new Error('កង់ '+(i+1)+' មិនរកឃើញសំឡេងនិយាយទេ');
+  texts.push(segments.map(x=>x.translation||'').filter(Boolean).join('\n'));
+  visuals.push(...(translated.visualTexts||[]));
+  const df=new FormData();df.append('video',chunk,'part-'+i+'.mp4');df.append('segments',JSON.stringify(segments));df.append('visualTexts',JSON.stringify(translated.visualTexts||[]));
+  const accepted=await aiJson('/api/dub',df);let job=null;const started=Date.now();
+  while(Date.now()-started<30*60*1000){const jr=await fetch(backend+'/api/dub/'+encodeURIComponent(accepted.jobId));const jd=await jr.json().catch(()=>({}));if(!jr.ok||!jd.ok)throw new Error(jd.error||'ពិនិត្យស្ថានភាពបង្កើតសំឡេងមិនបាន');job=jd;aiProgress((queueIndex+(i+(Number(job.progress)||0)/100)/split.chunks.length)/totalFiles*100,job.stage||'កំពុងបង្កើតសំឡេងខ្មែរ');if(job.status==='completed')break;if(job.status==='failed')throw new Error(job.error||'បង្កើតសំឡេងខ្មែរបរាជ័យ');await new Promise(r=>setTimeout(r,2500));}
+  if(job?.status!=='completed')throw new Error('ការបង្កើតសំឡេងចំណាយពេលយូរពេក');
+  const dr=await fetch(backend+(job.downloadUrl||('/api/dub/'+accepted.jobId+'/download')));if(!dr.ok)throw new Error('ទាញយក MP4 កង់មិនបាន');const out=await dr.blob();if(!out.size)throw new Error('MP4 កង់ទទេ');outputs.push(out);row.textContent='✅ កង់ '+(i+1)+'/'+split.chunks.length+' បកប្រែរួច';
+ }
+ aiProgress((queueIndex+.92)/totalFiles*100,'កំពុងបញ្ចូលកង់ទាំងអស់ជា MP4...');
+ const mf=new FormData();outputs.forEach((b,i)=>mf.append('videos',b,'part-'+i+'.mp4'));
+ const mr=await fetch(backend+'/api/video/merge',{method:'POST',body:mf});if(!mr.ok){const e=await mr.json().catch(()=>({}));throw new Error(e.error||'បញ្ចូល MP4 មិនបាន');}
+ const finalBlob=await mr.blob();if(!finalBlob.size)throw new Error('ឯកសារ MP4 ចុងក្រោយទទេ');
+ const url=URL.createObjectURL(finalBlob);const a=document.createElement('a');a.href=url;a.download='Bong-Kok-Translate-'+(queueIndex+1)+'.mp4';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+ $('transcript').value=texts.join('\n\n');return true;
+}
+ai('translateAll').onclick=async()=>{
+ const files=Array.from($('videos').files||[]);if(!files.length){ai('backendStatus').textContent='សូមជ្រើសរើសវីដេអូជាមុន';return;}
+ const btn=ai('translateAll');btn.disabled=true;ai('checkBackend').disabled=true;
+ try{await checkAiBackend();for(let i=0;i<files.length;i++){ai('backendStatus').textContent='កំពុងដំណើរការ '+files[i].name;await aiTranslateOne(files[i],i,files.length);}aiProgress(100,'រួចរាល់! MP4 ត្រូវបានបង្កើត និងទាញយក។');ai('backendStatus').textContent='ជោគជ័យ • វីដេអូទាំងអស់បានបកប្រែ និងបង្កើត MP4 រួច';}
+ catch(e){ai('backendStatus').textContent='មានបញ្ហា៖ '+e.message;aiProgress(0,'ដំណើរការមិនបានបញ្ចប់');}
+ finally{btn.disabled=false;ai('checkBackend').disabled=false;}
+};
+\nif('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script></body></html>
